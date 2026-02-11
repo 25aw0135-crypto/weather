@@ -51,3 +51,28 @@
   background: rgba(255, 255, 255, 0.8);
   cursor: pointer;
 }
+
+.forecast-section {
+  margin-top: 20px;
+}
+
+.forecast-list {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.forecast-item {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 10px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+}
+
+.f-time { font-size: 0.8rem; font-weight: bold; }
+.f-icon { font-size: 1.5rem; margin-top: 5px; }
+.main-icon { font-size: 5rem; margin: 10px 0; }
