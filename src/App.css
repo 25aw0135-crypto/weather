@@ -1,42 +1,43 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
+/* 全体のスタイル */
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease; /* 背景変化をなめらかに */
+}
+
+/* 天気ごとの背景色/画像 */
+.sunny {
+  background: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%);
+  color: white;
+}
+
+.cloudy {
+  background: linear-gradient(to bottom, #bdc3c7, #2c3e50);
+  color: white;
+}
+
+.rainy {
+  background: linear-gradient(to bottom, #4b6cb7, #182848);
+  color: white;
+}
+
+/* カードのデザイン */
+.main-card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px); /* すりガラス効果 */
   padding: 2rem;
+  border-radius: 20px;
   text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
+.test-buttons button {
+  margin: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
 }
