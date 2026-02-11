@@ -2,29 +2,58 @@ import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
-  const [weather, setWeather] = useState("sunny"); // テスト用に初期値をsunnyに
-  const [temp, setTemp] = useState(25);
+  const [weatherData, setWeatherData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [city, setCity] = useState("Tokyo"); 
 
-  // 本来はここで fetch() を使ってAPIからデータを取ります
-  // 今回は「背景が変わるか」を確認するために、ボタンで切り替えられるようにします
+  const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
+
+  useEffect(() => {
+    const fetchWeather = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch(
+          `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric&lang=ja`
+        );
+        const data = await response.json();
+        setWeatherData(data);
+        setLoading(false);
+      } catch (error) {
+        console.error("データの取得に失敗しました", error);
+        setLoading(false);
+      }
+    };
+
+    fetchWeather();
+  }, [city]); 
+
+  if (loading) return <div className="loading">読み込み中...</div>;
+  if (!weatherData) return <div>エラーが発生しました</div>;
+
+  const weatherClass = weatherData.weather[0].main.toLowerCase();
 
   return (
-    // weatherの状態によってクラス名が変わるように設定
-    <div className={`app-container ${weather}`}>
+    <div className={`app-container ${weatherClass}`}>
       <div className="main-card">
-        <h1>現在の天気</h1>
-        <p className="weather-status">{weather.toUpperCase()}</p>
-        <p className="temp">{temp}°C</p>
+        {}
+        <select value={city} onChange={(e) => setCity(e.target.value)} className="city-select">
+          <option value="Tokyo">東京</option>
+          <option value="Osaka">大阪</option>
+          <option value="Hyogo">兵庫</option>
+        </select>
 
-        <div className="test-buttons">
-          <p>背景切り替えテスト：</p>
-          <button onClick={() => setWeather("sunny")}>晴れ</button>
-          <button onClick={() => setWeather("cloudy")}>曇り</button>
-          <button onClick={() => setWeather("rainy")}>雨</button>
+        <h1>{weatherData.name}の天気</h1>
+        <p className="weather-status">{weatherData.weather[0].description}</p>
+        <p className="temp">{Math.round(weatherData.main.temp)}°C</p>
+        
+        <div className="details">
+          <span>湿度: {weatherData.main.humidity}%</span>
+          <span> / </span>
+          <span>風速: {weatherData.wind.speed}m/s</span>
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default App

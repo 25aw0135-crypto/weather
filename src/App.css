@@ -41,3 +41,13 @@
   border: none;
   border-radius: 5px;
 }
+
+.city-select {
+  margin-bottom: 20px;
+  padding: 10px 20px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
