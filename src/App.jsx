@@ -4,53 +4,58 @@ import './App.css'
 function App() {
   const [weatherData, setWeatherData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [city, setCity] = useState("Tokyo"); 
-
-  const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
+  const [cityCode, setCityCode] = useState("130000"); 
 
   useEffect(() => {
-    const fetchWeather = async () => {
+    const fetchJMAWeather = async () => {
       try {
         setLoading(true);
         const response = await fetch(
-          `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric&lang=ja`
+          `https://www.jma.go.jp/bosai/forecast/data/forecast/${cityCode}.json`
         );
         const data = await response.json();
-        setWeatherData(data);
+        
+        const forecast = data[0].timeSeries[0].areas[0];
+        const temps = data[0].timeSeries[2].areas[0]; 
+
+        setWeatherData({
+          name: forecast.area.name,
+          status: forecast.weathers[0], 
+          temp: temps.temps[0], 
+          weatherCode: forecast.weatherCodes[0] 
+        });
         setLoading(false);
       } catch (error) {
-        console.error("データの取得に失敗しました", error);
+        console.error("気象庁データの取得失敗", error);
         setLoading(false);
       }
     };
 
-    fetchWeather();
-  }, [city]); 
+    fetchJMAWeather();
+  }, [cityCode]);
 
-  if (loading) return <div className="loading">読み込み中...</div>;
-  if (!weatherData) return <div>エラーが発生しました</div>;
+  if (loading) return <div className="loading">気象庁からデータ取得中...</div>;
+  if (!weatherData) return <div>データが見つかりません</div>;
 
-  const weatherClass = weatherData.weather[0].main.toLowerCase();
+  const getBgClass = (code) => {
+    if (code.startsWith("1")) return "sunny";
+    if (code.startsWith("2")) return "cloudy";
+    if (code.startsWith("3") || code.startsWith("4")) return "rainy";
+    return "sunny";
+  };
 
   return (
-    <div className={`app-container ${weatherClass}`}>
+    <div className={`app-container ${getBgClass(weatherData.weatherCode)}`}>
       <div className="main-card">
-        {}
-        <select value={city} onChange={(e) => setCity(e.target.value)} className="city-select">
-          <option value="Tokyo">東京</option>
-          <option value="Osaka">大阪</option>
-          <option value="Hyogo">兵庫</option>
+        <select value={cityCode} onChange={(e) => setCityCode(e.target.value)} className="city-select">
+          <option value="130000">東京</option>
+          <option value="270000">大阪</option>
+          <option value="280000">兵庫</option>
         </select>
 
-        <h1>{weatherData.name}の天気</h1>
-        <p className="weather-status">{weatherData.weather[0].description}</p>
-        <p className="temp">{Math.round(weatherData.main.temp)}°C</p>
-        
-        <div className="details">
-          <span>湿度: {weatherData.main.humidity}%</span>
-          <span> / </span>
-          <span>風速: {weatherData.wind.speed}m/s</span>
-        </div>
+        <h1>{weatherData.name}</h1>
+        <p className="weather-status">{weatherData.status}</p>
+        <p className="temp">{weatherData.temp}°C</p>
       </div>
     </div>
   );
